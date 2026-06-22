@@ -75,7 +75,7 @@ section { padding: 60px 0; }
 .card ul { list-style:none; margin:16px 0 24px; }
 .card ul li { padding:6px 0; padding-left:24px; position:relative; }
 .card ul li::before { content:'✓'; position:absolute; left:0; color:#10b981; font-weight:700; }
-.card .cta {
+.card .cta, .card button.cta {
   display:inline-block;
   background:var(--primary);
   color:#fff;
@@ -83,9 +83,12 @@ section { padding: 60px 0; }
   border-radius:8px;
   font-weight:600;
   font-size:0.95rem;
+  border:none;
+  cursor:pointer;
   transition:background .2s;
 }
-.card .cta:hover { background:#1a2a4a; }
+.card .cta:hover, .card button.cta:hover { background:#1a2a4a; }
+.card button.cta:disabled { opacity:0.6; cursor:not-allowed; }
 .card.featured {
   background:var(--primary);
   color:#fff;
@@ -93,8 +96,8 @@ section { padding: 60px 0; }
 }
 .card.featured .price { color:var(--accent); }
 .card.featured ul li::before { color:var(--accent); }
-.card.featured .cta { background:var(--accent); color:var(--primary); }
-.card.featured .cta:hover { background:#e8a530; }
+.card.featured .cta, .card.featured button.cta { background:var(--accent); color:var(--primary); }
+.card.featured .cta:hover, .card.featured button.cta:hover { background:#e8a530; }
 
 /* COMMENT ÇA MARCHE */
 .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; counter-reset:step; }
@@ -193,7 +196,7 @@ footer {
           <li>Formulaire de contact</li>
           <li>Livraison sous 48h</li>
         </ul>
-        <a class="cta" href="#contact">Commander</a>
+        <button class="cta" onclick="buy('essentiel')">Commander</button>
       </div>
       <div class="card featured">
         <h3>Pack Pro</h3>
@@ -206,7 +209,7 @@ footer {
           <li>Google Business Profile</li>
           <li>Livraison sous 72h</li>
         </ul>
-        <a class="cta" href="#contact">Commander</a>
+        <button class="cta" onclick="buy('pro')">Commander</button>
       </div>
       <div class="card">
         <h3>Pack Social</h3>
@@ -218,7 +221,7 @@ footer {
           <li>Rapport mensuel</li>
           <li>Engagement garantie</li>
         </ul>
-        <a class="cta" href="#contact">Commander</a>
+        <button class="cta" onclick="buy('social')">Commander</button>
       </div>
     </div>
   </div>
@@ -286,5 +289,28 @@ footer {
   </div>
 </footer>
 
+<script>
+const API_URL = 'https://7d30-2c0f-ef58-637-b700-f8ee-1ec5-69f3-21d5.ngrok-free.app';
+
+async function buy(plan) {
+  const btn = event.target;
+  btn.textContent = 'Redirection...';
+  btn.disabled = true;
+  try {
+    const res = await fetch(API_URL + '/api/create-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan, email: prompt('Votre email (optionnel) :') || '' })
+    });
+    const data = await res.json();
+    if (data.url) window.location.href = data.url;
+    else alert('Erreur: ' + (data.error || 'Réessayez'));
+  } catch (e) {
+    alert('Erreur de connexion. Contactez-nous par email.');
+  }
+  btn.textContent = 'Commander';
+  btn.disabled = false;
+}
+</script>
 </body>
 </html>
