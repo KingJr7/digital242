@@ -3,7 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital242 – Site web & Présence digitale pour PME congolaises</title>
+<title>Digital242 – Création site web Brazzaville | Site vitrine PME Congo</title>
+<meta name="description" content="Création de site web professionnel pour PME congolaises. Site vitrine, présence digitale, WhatsApp Business. À partir de 25 000 FCFA. Paiement MTN MoMo.">
+<meta name="keywords" content="création site web Brazzaville, site vitrine Congo, site internet PME, digitalisation Congo, créer site pas cher, MTN MoMo">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Digital242",
+  "description": "Création de sites web professionnels pour PME congolaises",
+  "areaServed": { "@type": "Country", "name": "Congo-Brazzaville" },
+  "priceRange": "25 000 - 50 000 FCFA",
+  "paymentAccepted": "MTN Mobile Money",
+  "email": "digital242services@web-library.net",
+  "telephone": "+242-06-50-26-800",
+  "address": { "@type": "PostalAddress", "addressLocality": "Brazzaville", "addressCountry": "CG" }
+}
+</script>
 <style>
 :root {
   --primary: #0a1628;
@@ -110,6 +126,31 @@ section { padding: 60px 0; }
 }
 .step h3 { margin-bottom:8px; }
 .step p { color:var(--gray); font-size:0.95rem; }
+
+/* BLOG */
+.blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+.blog-card {
+  background:var(--light);
+  border-radius:12px;
+  padding:28px 24px;
+  border:1px solid var(--border);
+  transition:transform .2s;
+}
+.blog-card:hover { transform:translateY(-3px); }
+.blog-card .date { font-size:0.8rem; color:var(--gray); margin-bottom:8px; }
+.blog-card h3 { font-size:1.15rem; margin-bottom:10px; line-height:1.4; }
+.blog-card p { font-size:0.92rem; color:var(--gray); margin-bottom:12px; }
+.blog-card .read-more {
+  color:var(--accent);
+  font-weight:600;
+  font-size:0.88rem;
+  cursor:pointer;
+  background:none;
+  border:none;
+  padding:0;
+}
+.blog-card .full-content { display:none; margin-top:16px; padding-top:16px; border-top:1px solid var(--border); font-size:0.92rem; color:var(--text); line-height:1.7; }
+.blog-card .full-content.show { display:block; }
 
 /* PAIEMENT */
 .payment-box {
@@ -252,6 +293,60 @@ footer {
   </div>
 </section>
 
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <h2 class="section-title">Conseils & actualités</h2>
+    <p class="section-sub">Tout savoir sur la digitalisation des PME au Congo-Brazzaville.</p>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="date">15 Juin 2026</div>
+        <h3>Combien coûte un site vitrine au Congo en 2026 ?</h3>
+        <p>Vous êtes entrepreneur à Brazzaville ou Pointe-Noire et vous vous demandez quel budget prévoir pour un site web professionnel ? Voici les prix pratiqués et ce qu'ils incluent réellement.</p>
+        <button class="read-more" onclick="toggleArticle(this)">Lire la suite →</button>
+        <div class="full-content">
+          <p>Au Congo-Brazzaville, le prix d'un site web varie entre <strong>25 000 FCFA</strong> (site vitrine 1 page) et <strong>300 000 FCFA</strong> (site sur mesure avec fonctionnalités avancées), selon la complexité.</p>
+          <p>Chez Digital242, nos packs commencent à <strong>25 000 FCFA</strong> pour un site vitrine complet avec hébergement offert la première année. Pourquoi nos prix sont-ils accessibles ? Parce que nous utilisons des technologies modernes (HTML/CSS) qui ne nécessitent pas de licences coûteuses, sans sacrifier la qualité du design responsive.</p>
+          <p>À titre de comparaison, une agence web traditionnelle à Brazzaville facture entre 150 000 et 500 000 FCFA pour le même type de prestation. La différence ? Les frais de structure et l'utilisation de CMS payants.</p>
+          <p>👉 <em>Prêt à passer commande ? <a href="#offre" style="color:var(--accent);font-weight:600;">Découvrez nos packs</a></em></p>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="date">8 Juin 2026</div>
+        <h3>Pourquoi votre PME congolaise a urgemment besoin d'un site web</h3>
+        <p>70% des Congolais recherchent un produit ou service en ligne avant d'acheter. Sans site web, vous laissez vos concurrents capter ces clients.</p>
+        <button class="read-more" onclick="toggleArticle(this)">Lire la suite →</button>
+        <div class="full-content">
+          <p>Selon le rapport "Congo Digital 2025", <strong>89,4 milliards de FCFA</strong> ont été investis par la Banque Mondiale pour la transformation numérique du Congo. Les PME congolaises qui ont déjà un site web constatent en moyenne <strong>+40% de chiffre d'affaires</strong> par rapport à celles qui n'en ont pas.</p>
+          <p>Un site web vous permet de :</p>
+          <ul>
+            <li>Être trouvé 24h/24 sur Google par vos clients</li>
+            <li>Présenter vos produits et services en détail</li>
+            <li>Recevoir des demandes de devis automatiquement</li>
+            <li>Inspirer confiance : 82% des consommateurs jugent une entreprise plus crédible avec un site web</li>
+            <li>Vendre en ligne via MTN MoMo</li>
+          </ul>
+          <p>Au Congo, le taux de pénétration internet dépasse 36% et augmente chaque année. Ne pas être en ligne, c'est choisir de ne pas être visible.</p>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="date">1 Juin 2026</div>
+        <h3>Comment digitaliser votre entreprise à Brazzaville sans vous ruiner</h3>
+        <p>Digitaliser ne signifie pas dépenser des millions. Avec les bons outils et une stratégie simple, vous pouvez lancer votre présence en ligne en moins d'une semaine.</p>
+        <button class="read-more" onclick="toggleArticle(this)">Lire la suite →</button>
+        <div class="full-content">
+          <p>La digitalisation d'une PME au Congo peut se faire en 4 étapes simples :</p>
+          <p><strong>1. Site web vitrine (25 000 FCFA)</strong> — Une page qui présente votre entreprise, vos coordonnées et vos services. C'est votre carte de visite numérique.</p>
+          <p><strong>2. WhatsApp Business (gratuit)</strong> — L'application de messagerie la plus utilisée au Congo. Créez un catalogue produits et répondez automatiquement aux clients.</p>
+          <p><strong>3. Facebook Page (gratuit)</strong> — 1,5 million d'utilisateurs Facebook au Congo. Une page bien optimisée attire des clients locaux.</p>
+          <p><strong>4. Google Business Profile (gratuit)</strong> — Apparaissez dans Google Maps et dans les recherches locales "près de moi".</p>
+          <p>Le pack Pro de Digital242 inclut ces 4 éléments pour <strong>50 000 FCFA</strong> seulement, soit le prix d'un repas d'affaires.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- PAIEMENT -->
 <section id="paiement">
   <div class="container">
@@ -291,6 +386,12 @@ footer {
 
 <script>
 const API_URL = 'https://7d30-2c0f-ef58-637-b700-f8ee-1ec5-69f3-21d5.ngrok-free.app';
+
+function toggleArticle(btn) {
+  const content = btn.nextElementSibling;
+  content.classList.toggle('show');
+  btn.textContent = content.classList.contains('show') ? 'Réduire ↑' : 'Lire la suite →';
+}
 
 async function buy(plan) {
   const btn = event.target;
